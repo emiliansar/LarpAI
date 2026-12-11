@@ -1,0 +1,152 @@
+// max-w-61.25 w-full flex flex-col gap-2.5 z-20
+.Sidebar {
+    max-width: 245px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 0 0 15px;
+    z-index: 20;
+}
+
+.ChatList {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+    overflow-y: auto;
+
+    // Chrome, Edge, Safari, Opera
+    &::-webkit-scrollbar {
+        width: 4px;                     // место под максимальную ширину
+    }
+
+    &::-webkit-scrollbar-button {
+        display: none;                  // 1. без стрелок
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-clip: padding-box;
+        background-color: rgba($color: #A33BFE, $alpha: 0.3);
+        border-radius: 999px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        // 3. при наведении: 4px и 100% цвета
+        border-left-width: 0;
+        background-color: rgba($color: #A33BFE, $alpha: 1);
+    }
+}
+
+.ChatList__Button {
+    max-width: 205px;
+    width: 100%;
+    // padding: 0 5px;
+    margin: 0;
+    position: relative;
+    isolation: isolate;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: linear-gradient(90deg, rgba(#000, 0.5) 15%, rgba(#000, 0.1) 100%);
+        filter: url(#texture) blur(2px);
+        pointer-events: none;
+    }
+
+    &__Span {
+        display: block;
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+        color: rgba(255, 255, 255, 0.5);
+        font-size: 20px;
+        padding: 0 5px;
+        position: relative;
+        text-align: left;
+    }
+}
+
+.ChatList__ButtonActive {
+    margin-left: 15px;
+
+    & > span {
+        color: rgba($color: #fff, $alpha: 1.0);
+        border-left: 3px solid #fff;
+        // text-align: left;
+    }
+}
+
+.ChatList__User {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    // background-color: red;
+
+    &__Link {
+        max-width: 215px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: start;
+        gap: 12px;
+
+        position: relative;
+        isolation: isolate;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            top: 50%;
+            left: 10%;
+            width: 90%;                  // 100% ширины родителя
+            height: 80%;                  // 80% высоты родителя
+            transform: translateY(-50%);
+            background: rgba(#000, 0.5);
+            filter: url(#texture-profile) blur(2px);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        & > img {
+            width: 62px;
+            height: 62px;
+            border-radius: 100px;
+            border: 1px solid #fff;
+            flex-shrink: 0;
+            object-fit: cover;
+            pointer-events: none;
+        }
+
+        & > span {
+            font-size: 20px;
+            color: #fff;
+            overflow: hidden;
+            white-space: nowrap;
+            text-overflow: ellipsis;
+        }
+    }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    .container {
+        scrollbar-width: thin;
+        scrollbar-color: #5217754D transparent;
+    }
+}

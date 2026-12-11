@@ -1,0 +1,53 @@
+.Container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    overflow-y: auto;
+    overflow-x: hidden;
+    margin-top: 60px;
+    margin-bottom: 20px;
+
+    // Chrome, Edge, Safari, Opera
+    &::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    &::-webkit-scrollbar-button {
+        display: none;                  // 1. без стрелок
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-clip: padding-box;
+        background-color: rgba($color: #A33BFE, $alpha: 0.3);
+        border-radius: 999px;
+    }
+
+    &::-webkit-scrollbar-thumb:hover {
+        // 3. при наведении: 4px и 100% цвета
+        border-left-width: 0;
+        background-color: rgba($color: #A33BFE, $alpha: 1);
+    }
+}
+
+.MessagesList {
+    max-width: 800px;
+    width: 100%;
+    max-height: 100%;
+    height: 100%;
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.MessagesList__Image {
+    max-width: 400px;
+    width: 100%;
+    max-height: 450px;
+    height: 450px;
+}

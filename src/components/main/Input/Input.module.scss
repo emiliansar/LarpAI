@@ -1,0 +1,102 @@
+// w-full flex items-center justify-center
+.PromptInput {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &__Container {
+        max-width: 750px;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    &__Form {
+        width: 100%;
+        display: flex;
+        gap: 5px;
+        align-items: flex-end;
+
+        &__Item {
+            width: 100%;
+
+            &__InputGroup {
+                // flex gap-2.5 rounded-[100px] px-2.5 py-1.5
+                width: 100%;
+                // max-height: 38px;
+                // height: 100%;
+                display: flex;
+                gap: 8px;
+                background-color: rgba(#D9D9D9, 0.16);
+                padding: 5px 6px;
+                border: 1px solid #fff;
+                border-radius: 12px;
+
+                &__Input {
+                    width: 100%;
+                    max-height: 400px;
+                    overflow-y: auto;
+                    display: flex;
+                    font-size: 14px;
+                    font-weight: 700;
+
+                    // Chrome, Edge, Safari, Opera
+                    &::-webkit-scrollbar {
+                        width: 4px;
+                    }
+
+                    &::-webkit-scrollbar-button {
+                        display: none;                  // 1. без стрелок
+                    }
+
+                    &::-webkit-scrollbar-track {
+                        background: transparent;
+                    }
+
+                    &::-webkit-scrollbar-thumb {
+                        background-clip: padding-box;
+                        background-color: rgba($color: #fff, $alpha: 0.3);
+                        border-radius: 999px;
+                    }
+
+                    &::-webkit-scrollbar-thumb:hover {
+                        // 3. при наведении: 4px и 100% цвета
+                        border-left-width: 0;
+                        background-color: rgba($color: #fff, $alpha: 0.7);
+                    }
+                }
+
+                &__ButtonAttach {
+                    width: 30px;
+                    height: 30px;
+                    border-radius: 100%;
+                    background-color: rgba(#D9D9D9, 0.16);
+                    border: 1px solid #fff;
+                }
+            }
+        }
+
+        // Off: w-10 h-10 shrink-0 flex flex-col items-center justify-center bg-black rounded-[100px]
+        // On: w-10 h-10 shrink-0 flex flex-col items-center justify-center
+        &__SendButton {
+            // w-10 h-10 shrink-0 flex flex-col items-center justify-center
+            width: 38px;
+            height: 38px;
+            background-color: rgba(#A3ABFF, 0.16);
+            border: 1px solid #8DAFFF;
+            border-radius: 12px;
+            padding: 6px;
+
+            > svg {
+                width: 26px;
+                height: 26px;
+            }
+        }
+
+        &__SendButtonDisabled {
+            // background-color: ;
+        }
+    }
+}

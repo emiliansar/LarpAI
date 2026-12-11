@@ -1,0 +1,253 @@
+.Profile {
+    width: 100%;
+    height: 100vh;
+    background: radial-gradient(circle at center,#2B2B2B 0%,#000000 100%);
+    position: relative;
+    display: flex;
+    z-index: 0;
+
+    &__Wrapper {
+        width: 100%;
+        position: relative;
+        z-index: 20;
+        // w-full flex items-center justify-center pt-4 pl-11
+
+        &__Header {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            // padding-top: 16px;
+            padding: 16px 45px 0;
+            // position: relative;
+            // z-index: 50;
+        }
+
+        &__Container {
+            // w-200 pt-50 flex flex-col gap-12.5 items-center justify-center my-0 mx-auto
+            max-width: 800px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            margin: 120px auto 0;
+
+            &__Title {
+                max-width: 320px;
+                width: 100%;
+                padding: 10px 90px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                position: relative;
+                isolation: isolate;
+                border: none;
+                background: transparent;
+
+                font-size: 20px;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    top: 50%;
+                    left: 50%;
+                    width: 100%;
+                    height: 100%;
+                    transform: translateY(-50%) translateX(-50%);
+                    background: rgba(0, 0, 0, 0.5);
+                    filter: url(#texture-profile) blur(2px);
+                    pointer-events: none;
+                    z-index: -1;
+                }
+            }
+
+            &__EditProfileButton {
+                max-width: 225px;
+                width: 100%;
+                max-height: 40px;
+                height: 100%;
+                padding: 10px 90px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                position: relative;
+                isolation: isolate;
+                border: none;
+                background: transparent;
+                cursor: pointer;
+
+                font-size: 16px;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    top: 50%;
+                    left: 50%;
+                    width: 100%;
+                    height: 100%;
+                    transform: translateY(-50%) translateX(-50%);
+                    background: rgba(0, 0, 0, 0.5);
+                    filter: url(#texture-profile) blur(2px);
+                    pointer-events: none;
+                    z-index: -1;
+                }
+            }
+
+            &__AccountInfo {
+                max-width: 530px;
+                width: 100%;
+                max-height: 245px;
+                height: 100%;
+                padding: 20px 0;
+                // padding: 10px 90px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+
+                position: relative;
+                isolation: isolate;
+                border: none;
+                background: transparent;
+
+                &__Bg {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    top: 0;
+                    left: 0;
+                    z-index: -1;
+                }
+
+                &__Avatar {
+                    max-width: 140px;
+                    width: 100%;
+                    max-height: 140px;
+                    height: 100%;
+
+                    > img {
+                        width: 100%;
+                        height: 100%;
+                    }
+                }
+
+                &__Name > p {
+                    font-size: 32px;
+                }
+
+                &__Email > p {
+                    font-size: 16px;
+                }
+            }
+
+            &__AccountExit {
+                max-width: 530px;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                padding: 20px 10px;
+
+                position: relative;
+                isolation: isolate;
+                border: none;
+                background: transparent;
+
+                &::before {
+                    content: "";
+                    position: absolute;
+                    inset: 0;
+                    top: 50%;
+                    left: 50%;
+                    width: 100%;
+                    height: 100%;
+                    transform: translateY(-50%) translateX(-50%);
+                    background: rgba(0, 0, 0, 0.5);
+                    filter: url(#texture-profile) blur(2px);
+                    pointer-events: none;
+                    z-index: -1;
+                }
+
+                > p {
+                    font-size: 24px;
+                }
+
+                > span {
+                    font-size: 24px;
+                    color: #797979;
+                    cursor: pointer;
+                }
+            }
+
+            &__AccountDelete {
+                max-width: 270px;
+                width: 100%;
+                max-height: 50px;
+                height: 50px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                position: relative;
+                isolation: isolate;
+                border: none;
+                background: transparent;
+                cursor: pointer;
+
+                &__Bg {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    top: 0;
+                    left: 0;
+                    z-index: -1;
+                }
+
+                & > p {
+                    color: #FF7A7A;
+                    font-size: 16px;
+                }
+            }
+        }
+    }
+}
+
+.Texture {
+    max-width: 225px;
+    width: 100%;
+    max-height: 40px;
+    height: 100%;
+    padding: 10px 90px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    isolation: isolate;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+
+    font-size: 16px;
+
+    &::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        top: 50%;
+        left: 50%;
+        width: 100%;
+        height: 100%;
+        transform: translateY(-50%) translateX(-50%);
+        background: rgba(0, 0, 0, 0.5);
+        filter: url(#texture-profile) blur(2px);
+        pointer-events: none;
+        z-index: -1;
+    }
+}
